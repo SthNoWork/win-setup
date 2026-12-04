@@ -1,0 +1,67 @@
+{
+  "categories": {
+    "core": [
+      { "id": "twpayne.chezmoi", "name": "Chezmoi", "enabled": true, "domain": "chezmoi.io" },
+      { "id": "mtkennerly.ludusavi", "name": "Ludusavi", "enabled": true, "domain": "github.com" },
+      { "id": "Git.Git", "name": "Git", "enabled": true, "domain": "git-scm.com" },
+      { "id": "7zip.7zip", "name": "7-Zip", "enabled": true, "domain": "7-zip.org" },
+      { "id": "Tailscale.Tailscale", "name": "Tailscale", "enabled": true, "domain": "tailscale.com" },
+      { "id": "Microsoft.PowerToys", "name": "Microsoft PowerToys", "enabled": false, "domain": "learn.microsoft.com" },
+      { "id": "Microsoft.WindowsTerminal", "name": "Windows Terminal", "enabled": false, "domain": "microsoft.com" },
+      { "id": "Microsoft.PowerShell", "name": "PowerShell 7", "enabled": false, "domain": "microsoft.com" },
+      { "id": "Bitwarden.Bitwarden", "name": "Bitwarden", "enabled": false, "domain": "bitwarden.com" },
+      { "id": "M2Team.NanaZip", "name": "NanaZip", "enabled": false, "domain": "github.com" }
+    ],
+    "browsers": [
+      { "id": "Brave.Brave", "name": "Brave Browser", "enabled": true, "domain": "brave.com", "selfUpdating": true },
+      { "id": "Mozilla.Firefox", "name": "Mozilla Firefox", "enabled": false, "domain": "mozilla.org", "selfUpdating": true },
+      { "id": "Google.Chrome", "name": "Google Chrome", "enabled": false, "domain": "google.com", "selfUpdating": true },
+      { "id": "Zen-Team.Zen-Browser", "name": "Zen Browser", "enabled": false, "domain": "zen-browser.app", "selfUpdating": true }
+    ],
+    "dev": [
+      { "id": "Microsoft.VisualStudioCode", "name": "Visual Studio Code", "enabled": true, "domain": "code.visualstudio.com", "selfUpdating": true, "override": "/VERYSILENT /NORESTART /MERGETASKS=!runcode,addcontextmenufiles,addcontextmenufolders,associatewithfiles,addtopath" },
+      { "id": "Docker.DockerDesktop", "name": "Docker Desktop", "enabled": true, "domain": "docker.com", "selfUpdating": true },
+      { "id": "OpenJS.NodeJS.LTS", "name": "Node.js LTS", "enabled": true, "domain": "nodejs.org" },
+      { "id": "EclipseAdoptium.Temurin.25.JDK", "name": "Eclipse Temurin JDK 25", "enabled": true, "domain": "adoptium.net" },
+      { "id": "Postman.Postman", "name": "Postman", "enabled": true, "domain": "postman.com", "selfUpdating": true },
+      { "id": "Microsoft.WSL", "name": "Windows Subsystem for Linux", "enabled": true, "domain": "learn.microsoft.com" },
+      { "id": "msitarzewski.AgencyAgents", "name": "Agency Agents", "enabled": false, "domain": "github.com" },
+      { "id": "GitHub.cli", "name": "GitHub CLI", "enabled": false, "domain": "cli.github.com" },
+      { "id": "GitHub.GitHubDesktop", "name": "GitHub Desktop", "enabled": false, "domain": "desktop.github.com", "selfUpdating": true },
+      { "id": "Anysphere.Cursor", "name": "Cursor", "enabled": false, "domain": "cursor.com", "selfUpdating": true },
+      { "id": "Neovim.Neovim", "name": "Neovim", "enabled": false, "domain": "neovim.io" },
+      { "id": "Python.Python.3.13", "name": "Python 3.13", "enabled": false, "domain": "python.org" },
+      { "id": "astral-sh.uv", "name": "uv (Python Package Manager)", "enabled": false, "domain": "astral.sh" },
+      { "id": "Notepad++.Notepad++", "name": "Notepad++", "enabled": false, "domain": "notepad-plus-plus.org" }
+    ],
+    "tools": [
+      { "id": "LocalSend.LocalSend", "name": "LocalSend", "enabled": true, "domain": "localsend.org" },
+      { "id": "shinchiro.mpv", "name": "MPV Player", "enabled": true, "domain": "mpv.io" },
+      { "id": "OBSProject.OBSStudio", "name": "OBS Studio", "enabled": true, "domain": "obsproject.com" },
+      { "id": "CrystalDewWorld.CrystalDiskInfo", "name": "CrystalDiskInfo", "enabled": true, "domain": "crystalmark.info" },
+      { "id": "Discord.Discord", "name": "Discord", "enabled": true, "domain": "discord.com", "selfUpdating": true },
+      { "id": "Telegram.TelegramDesktop", "name": "Telegram Desktop", "enabled": true, "domain": "telegram.org", "selfUpdating": true },
+      { "id": "RaspberryPiFoundation.RaspberryPiImager", "name": "Raspberry Pi Imager", "enabled": false, "domain": "raspberrypi.com" },
+      { "id": "OPAutoClicker.OPAutoClicker", "name": "OP Auto Clicker", "enabled": false, "domain": "opautoclicker.com" },
+      { "id": "Rufus.Rufus", "name": "Rufus", "enabled": false, "domain": "rufus.ie" },
+      { "id": "VideoLAN.VLC", "name": "VLC Media Player", "enabled": false, "domain": "videolan.org" },
+      { "id": "Spotify.Spotify", "name": "Spotify", "enabled": false, "domain": "spotify.com", "selfUpdating": true },
+      { "id": "voidtools.Everything", "name": "Everything Search", "enabled": false, "domain": "voidtools.com" },
+      { "id": "ShareX.ShareX", "name": "ShareX", "enabled": false, "domain": "getsharex.com" },
+      { "id": "AntibodySoftware.WizTree", "name": "WizTree", "enabled": false, "domain": "diskanalyzer.com" },
+      { "id": "REALiX.HWiNFO", "name": "HWiNFO", "enabled": false, "domain": "hwinfo.com" },
+      { "id": "File-New-Project.EarTrumpet", "name": "EarTrumpet", "enabled": false, "domain": "eartrumpet.app" },
+      { "id": "QL-Win.QuickLook", "name": "QuickLook", "enabled": false, "domain": "github.com" },
+      { "id": "Obsidian.Obsidian", "name": "Obsidian", "enabled": false, "domain": "obsidian.md", "selfUpdating": true },
+      { "id": "qBittorrent.qBittorrent", "name": "qBittorrent", "enabled": false, "domain": "qbittorrent.org" }
+    ],
+    "gaming": [
+      { "id": "Valve.Steam", "name": "Steam", "enabled": true, "domain": "steampowered.com", "selfUpdating": true },
+      { "id": "EpicGames.EpicGamesLauncher", "name": "Epic Games Launcher", "enabled": true, "domain": "store.epicgames.com", "selfUpdating": true },
+      { "id": "PrismLauncher.PrismLauncher", "name": "Prism Launcher", "enabled": true, "domain": "prismlauncher.org", "selfUpdating": true },
+      { "id": "Roblox.Roblox", "name": "Roblox Player", "enabled": false, "domain": "roblox.com", "selfUpdating": true },
+      { "id": "Playnite.Playnite", "name": "Playnite", "enabled": false, "domain": "playnite.link", "selfUpdating": true },
+      { "id": "GOG.Galaxy", "name": "GOG Galaxy", "enabled": false, "domain": "gog.com", "selfUpdating": true }
+    ]
+  }
+}

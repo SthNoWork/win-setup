@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "apps": {
+    "selectedIds": [
+      "twpayne.chezmoi",
+      "mtkennerly.ludusavi",
+      "Git.Git",
+      "7zip.7zip",
+      "Brave.Brave",
+      "Tailscale.Tailscale",
+      "Microsoft.VisualStudioCode"
+    ],
+    "upgrade": false,
+    "installLocations": {}
+  },
+  "chezmoi": {
+    "repo": "",
+    "trackedPaths": [
+      "%USERPROFILE%\\.gitconfig"
+    ],
+    "autoSyncTask": true,
+    "delaySeconds": 20
+  },
+  "ludusavi": {
+    "backupPath": "%USERPROFILE%\\OneDrive\\ludusavi-backup",
+    "configureYaml": true,
+    "autoBackupTask": true,
+    "delaySeconds": 30
+  },
+  "winUtil": {
+    "launchAfterSetup": false
+  }
+}

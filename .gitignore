@@ -1,0 +1,7 @@
+instruction.md
+profile.json
+*.profile.json
+Thumbs.db
+Desktop.ini
+*.log
+.DS_Store
