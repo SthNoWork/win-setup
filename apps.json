@@ -10,7 +10,10 @@
       { "id": "Microsoft.WindowsTerminal", "name": "Windows Terminal", "enabled": false, "domain": "microsoft.com" },
       { "id": "Microsoft.PowerShell", "name": "PowerShell 7", "enabled": false, "domain": "microsoft.com" },
       { "id": "Bitwarden.Bitwarden", "name": "Bitwarden", "enabled": false, "domain": "bitwarden.com" },
-      { "id": "M2Team.NanaZip", "name": "NanaZip", "enabled": false, "domain": "github.com" }
+      { "id": "M2Team.NanaZip", "name": "NanaZip", "enabled": false, "domain": "github.com" },
+      { "id": "Cloudflare.Warp", "name": "Cloudflare WARP", "enabled": false, "domain": "one.one.one.one", "selfUpdating": true },
+      { "id": "Proton.ProtonVPN", "name": "Proton VPN", "enabled": false, "domain": "protonvpn.com", "selfUpdating": true },
+      { "id": "Malwarebytes.Malwarebytes", "name": "Malwarebytes", "enabled": false, "domain": "malwarebytes.com" }
     ],
     "browsers": [
       { "id": "Brave.Brave", "name": "Brave Browser", "enabled": true, "domain": "brave.com", "selfUpdating": true },
@@ -32,7 +35,16 @@
       { "id": "Neovim.Neovim", "name": "Neovim", "enabled": false, "domain": "neovim.io" },
       { "id": "Python.Python.3.13", "name": "Python 3.13", "enabled": false, "domain": "python.org" },
       { "id": "astral-sh.uv", "name": "uv (Python Package Manager)", "enabled": false, "domain": "astral.sh" },
-      { "id": "Notepad++.Notepad++", "name": "Notepad++", "enabled": false, "domain": "notepad-plus-plus.org" }
+      { "id": "Notepad++.Notepad++", "name": "Notepad++", "enabled": false, "domain": "notepad-plus-plus.org" },
+      { "id": "JetBrains.Toolbox", "name": "JetBrains Toolbox", "enabled": false, "domain": "jetbrains.com", "selfUpdating": true },
+      { "id": "Rustlang.Rustup", "name": "Rust (rustup)", "enabled": false, "domain": "rust-lang.org" },
+      { "id": "GoLang.Go", "name": "Go", "enabled": false, "domain": "go.dev" },
+      { "id": "Microsoft.DotNet.SDK.9", "name": ".NET 9 SDK", "enabled": false, "domain": "dotnet.microsoft.com" },
+      { "id": "DBeaver.DBeaver.Community", "name": "DBeaver Community", "enabled": false, "domain": "dbeaver.io" },
+      { "id": "WiresharkFoundation.Wireshark", "name": "Wireshark", "enabled": false, "domain": "wireshark.org" },
+      { "id": "Termius.Termius", "name": "Termius", "enabled": false, "domain": "termius.com", "selfUpdating": true },
+      { "id": "Insomnia.Insomnia", "name": "Insomnia", "enabled": false, "domain": "insomnia.rest", "selfUpdating": true },
+      { "id": "Figma.Figma", "name": "Figma", "enabled": false, "domain": "figma.com", "selfUpdating": true }
     ],
     "tools": [
       { "id": "LocalSend.LocalSend", "name": "LocalSend", "enabled": true, "domain": "localsend.org" },
@@ -53,7 +65,29 @@
       { "id": "File-New-Project.EarTrumpet", "name": "EarTrumpet", "enabled": false, "domain": "eartrumpet.app" },
       { "id": "QL-Win.QuickLook", "name": "QuickLook", "enabled": false, "domain": "github.com" },
       { "id": "Obsidian.Obsidian", "name": "Obsidian", "enabled": false, "domain": "obsidian.md", "selfUpdating": true },
-      { "id": "qBittorrent.qBittorrent", "name": "qBittorrent", "enabled": false, "domain": "qbittorrent.org" }
+      { "id": "qBittorrent.qBittorrent", "name": "qBittorrent", "enabled": false, "domain": "qbittorrent.org" },
+      { "id": "Microsoft.Teams", "name": "Microsoft Teams", "enabled": false, "domain": "microsoft.com", "selfUpdating": true },
+      { "id": "Zoom.Zoom", "name": "Zoom", "enabled": false, "domain": "zoom.us", "selfUpdating": true },
+      { "id": "SlackTechnologies.Slack", "name": "Slack", "enabled": false, "domain": "slack.com", "selfUpdating": true },
+      { "id": "OpenWhisperSystems.Signal", "name": "Signal", "enabled": false, "domain": "signal.org", "selfUpdating": true },
+      { "id": "Mozilla.Thunderbird", "name": "Mozilla Thunderbird", "enabled": false, "domain": "thunderbird.net", "selfUpdating": true },
+      { "id": "Audacity.Audacity", "name": "Audacity", "enabled": false, "domain": "audacityteam.org" },
+      { "id": "GIMP.GIMP", "name": "GIMP", "enabled": false, "domain": "gimp.org" },
+      { "id": "KDE.Krita", "name": "Krita", "enabled": false, "domain": "krita.org" },
+      { "id": "BlenderFoundation.Blender", "name": "Blender", "enabled": false, "domain": "blender.org" },
+      { "id": "HandBrake.HandBrake", "name": "HandBrake", "enabled": false, "domain": "handbrake.fr" },
+      { "id": "Flameshot.Flameshot", "name": "Flameshot", "enabled": false, "domain": "flameshot.org" },
+      { "id": "CPUID.CPU-Z", "name": "CPU-Z", "enabled": false, "domain": "cpuid.com" },
+      { "id": "TechPowerUp.GPU-Z", "name": "GPU-Z", "enabled": false, "domain": "techpowerup.com" },
+      { "id": "Guru3D.Afterburner", "name": "MSI Afterburner", "enabled": false, "domain": "msi.com" },
+      { "id": "CodeSector.TeraCopy", "name": "TeraCopy", "enabled": false, "domain": "codesector.com" },
+      { "id": "TheDocumentFoundation.LibreOffice", "name": "LibreOffice", "enabled": false, "domain": "libreoffice.org" },
+      { "id": "Foxit.FoxitReader", "name": "Foxit PDF Reader", "enabled": false, "domain": "foxit.com" },
+      { "id": "Google.GoogleDrive", "name": "Google Drive", "enabled": false, "domain": "drive.google.com", "selfUpdating": true },
+      { "id": "Dropbox.Dropbox", "name": "Dropbox", "enabled": false, "domain": "dropbox.com", "selfUpdating": true },
+      { "id": "Notion.Notion", "name": "Notion", "enabled": false, "domain": "notion.so", "selfUpdating": true },
+      { "id": "AnyDesk.AnyDesk", "name": "AnyDesk", "enabled": false, "domain": "anydesk.com" },
+      { "id": "RustDesk.RustDesk", "name": "RustDesk", "enabled": false, "domain": "rustdesk.com" }
     ],
     "gaming": [
       { "id": "Valve.Steam", "name": "Steam", "enabled": true, "domain": "steampowered.com", "selfUpdating": true },
@@ -61,7 +95,21 @@
       { "id": "PrismLauncher.PrismLauncher", "name": "Prism Launcher", "enabled": true, "domain": "prismlauncher.org", "selfUpdating": true },
       { "id": "Roblox.Roblox", "name": "Roblox Player", "enabled": false, "domain": "roblox.com", "selfUpdating": true },
       { "id": "Playnite.Playnite", "name": "Playnite", "enabled": false, "domain": "playnite.link", "selfUpdating": true },
-      { "id": "GOG.Galaxy", "name": "GOG Galaxy", "enabled": false, "domain": "gog.com", "selfUpdating": true }
+      { "id": "GOG.Galaxy", "name": "GOG Galaxy", "enabled": false, "domain": "gog.com", "selfUpdating": true },
+      { "id": "Ubisoft.Connect", "name": "Ubisoft Connect", "enabled": false, "domain": "ubisoft.com", "selfUpdating": true },
+      { "id": "ElectronicArts.EADesktop", "name": "EA App", "enabled": false, "domain": "ea.com", "selfUpdating": true },
+      { "id": "Blizzard.BattleNet", "name": "Battle.net", "enabled": false, "domain": "battle.net", "selfUpdating": true },
+      { "id": "HeroicGamesLauncher.HeroicGamesLauncher", "name": "Heroic Games Launcher", "enabled": false, "domain": "heroicgameslauncher.com", "selfUpdating": true },
+      { "id": "Mojang.MinecraftLauncher", "name": "Minecraft Launcher", "enabled": false, "domain": "minecraft.net", "selfUpdating": true },
+      { "id": "Parsec.Parsec", "name": "Parsec", "enabled": false, "domain": "parsec.app", "selfUpdating": true },
+      { "id": "RiotGames.Valorant.AP", "name": "Valorant (AP)", "enabled": false, "domain": "playvalorant.com", "selfUpdating": true },
+      { "id": "RiotGames.Valorant.NA", "name": "Valorant (NA)", "enabled": false, "domain": "playvalorant.com", "selfUpdating": true },
+      { "id": "RiotGames.Valorant.EU", "name": "Valorant (EU)", "enabled": false, "domain": "playvalorant.com", "selfUpdating": true },
+      { "id": "RiotGames.Valorant.KR", "name": "Valorant (KR)", "enabled": false, "domain": "playvalorant.com", "selfUpdating": true },
+      { "id": "RiotGames.LeagueOfLegends.NA", "name": "League of Legends (NA)", "enabled": false, "domain": "leagueoflegends.com", "selfUpdating": true },
+      { "id": "RiotGames.LeagueOfLegends.EUW", "name": "League of Legends (EUW)", "enabled": false, "domain": "leagueoflegends.com", "selfUpdating": true },
+      { "id": "RiotGames.LeagueOfLegends.EUNE", "name": "League of Legends (EUNE)", "enabled": false, "domain": "leagueoflegends.com", "selfUpdating": true },
+      { "id": "RiotGames.LeagueOfLegends.OC1", "name": "League of Legends (OC1)", "enabled": false, "domain": "leagueoflegends.com", "selfUpdating": true }
     ]
   }
 }
