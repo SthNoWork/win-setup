@@ -547,9 +547,11 @@ function Get-ExistingPcSetup {
         @{ Label = 'Claude Code (~/.claude)'; Path = (Join-Path $env:USERPROFILE '.claude') },
         @{ Label = 'Cursor (~/.cursor)'; Path = (Join-Path $env:USERPROFILE '.cursor') },
         @{ Label = 'Codex (~/.codex)'; Path = (Join-Path $env:USERPROFILE '.codex') },
+        @{ Label = 'VS Code User Config (Code/User)'; Path = (Join-Path $env:APPDATA 'Code\User') },
+        @{ Label = 'PowerShell 7 Config (Documents/PowerShell)'; Path = (Join-Path $env:USERPROFILE 'Documents\PowerShell') },
+        @{ Label = 'Windows PowerShell Config (Documents/WindowsPowerShell)'; Path = (Join-Path $env:USERPROFILE 'Documents\WindowsPowerShell') },
         @{ Label = 'Git Config (~/.gitconfig)'; Path = (Join-Path $env:USERPROFILE '.gitconfig') },
-        @{ Label = 'PowerShell Profile'; Path = $PROFILE },
-        @{ Label = 'VS Code Settings'; Path = (Join-Path $env:APPDATA 'Code\User\settings.json') },
+        @{ Label = 'SSH Config (~/.ssh/config)'; Path = (Join-Path $env:USERPROFILE '.ssh\config') },
         @{ Label = 'Windows Terminal Settings'; Path = (Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json') }
     )
 
@@ -762,16 +764,60 @@ function New-ChezmoiStarterRepo {
     $ignorePath = Join-Path $srcDir '.chezmoiignore'
     if (-not (Test-Path -LiteralPath $ignorePath)) {
         $ignoreContent = @(
+            '# Secrets & VCS',
             '.env',
             '**/.env',
             '**/.env.*',
             '**/*.pem',
             '**/*.key',
-            '.gemini/antigravity/brain/**',
-            '.gemini/antigravity/scratch/**',
+            '**/.git/**',
+            '',
+            '# Repo helper files (kept in chezmoi source dir, not applied to $HOME)',
+            'sync-chezmoi.ps1',
+            'chezmoi-tracked.txt',
+            '',
+            '# Gemini / Antigravity runtime & local state',
+            '.gemini/antigravity/**',
+            '.gemini/antigravity-cli/**',
+            '.gemini/logs/**',
+            '.gemini/sandbox/**',
+            '.gemini/bin/**',
             '.gemini/tmp/**',
+            '.gemini/config/config.json',
+            '.gemini/config/projects/**',
+            '.gemini/config/.migrated',
+            '.gemini/*creds*.json',
+            '.gemini/*accounts*.json',
+            '',
+            '# Claude Code runtime & local state',
+            '.claude/projects/**',
+            '.claude/todos/**',
+            '.claude/debug/**',
+            '.claude/file-history/**',
+            '.claude/shell-snapshots/**',
+            '.claude/statsig/**',
+            '.claude/history.jsonl',
+            '.claude/.credentials.json',
+            '',
+            '# Cursor / Codex runtime & local state',
+            '.cursor/extensions/**',
+            '.cursor/projects/**',
+            '.cursor/log/**',
+            '.codex/sessions/**',
+            '.codex/log/**',
+            '.codex/auth.json',
+            '.codex/history.jsonl',
+            '',
+            '# VS Code User runtime & local storage',
+            'AppData/Roaming/Code/User/globalStorage/**',
+            'AppData/Roaming/Code/User/workspaceStorage/**',
+            'AppData/Roaming/Code/User/History/**',
+            'AppData/Roaming/Code/User/sync/**',
+            '',
+            '# General build/cache/log noise',
             '**/node_modules/**',
             '**/__pycache__/**',
+            '**/cache/**',
             '**/*.log'
         ) -join "`r`n"
         [System.IO.File]::WriteAllText($ignorePath, $ignoreContent + "`r`n", $utf8NoBom)
@@ -786,8 +832,22 @@ $ErrorActionPreference = 'SilentlyContinue'
 $chezmoi = Get-Command chezmoi -ErrorAction SilentlyContinue
 if (-not $chezmoi) { exit 0 }
 
-& $chezmoi.Source re-add 2>$null
 $src = (& $chezmoi.Source source-path 2>$null).Trim()
+if ($src) {
+    $trackedFile = Join-Path $src 'chezmoi-tracked.txt'
+    if (Test-Path -LiteralPath $trackedFile) {
+        foreach ($line in (Get-Content -LiteralPath $trackedFile -Encoding UTF8)) {
+            $trimmed = $line.Trim()
+            if ([string]::IsNullOrWhiteSpace($trimmed) -or $trimmed.StartsWith('#')) { continue }
+            $expanded = [Environment]::ExpandEnvironmentVariables($trimmed)
+            if (Test-Path -LiteralPath $expanded) {
+                & $chezmoi.Source add --quiet $expanded 2>$null
+            }
+        }
+    }
+}
+
+& $chezmoi.Source re-add 2>$null
 if ($src -and (Test-Path -LiteralPath (Join-Path $src '.git'))) {
     $status = & git -C $src status --porcelain 2>$null
     if ($status) {
@@ -802,15 +862,48 @@ if ($src -and (Test-Path -LiteralPath (Join-Path $src '.git'))) {
         & $Log '[CHEZMOI] Created starter sync-chezmoi.ps1.'
     }
 
+    $addedPortablePaths = New-Object System.Collections.Generic.List[string]
     foreach ($tp in $TrackedPaths) {
         $expandedPath = Expand-PortablePath -Path $tp
         if (-not [string]::IsNullOrWhiteSpace($expandedPath) -and (Test-Path -LiteralPath $expandedPath)) {
-            & $chezmoiExe add $expandedPath 2>&1 | Out-Null
+            & $chezmoiExe add --quiet $expandedPath 2>&1 | Out-Null
             if ($LASTEXITCODE -eq 0) {
                 & $Log "[CHEZMOI] Tracked $expandedPath"
+                $portableTp = $expandedPath
+                if (-not [string]::IsNullOrWhiteSpace($env:USERPROFILE)) {
+                    $upPrefix = $env:USERPROFILE.TrimEnd('\') + '\'
+                    if ($portableTp.Equals($env:USERPROFILE, [System.StringComparison]::OrdinalIgnoreCase)) {
+                        $portableTp = '%USERPROFILE%'
+                    } elseif ($portableTp.StartsWith($upPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+                        $portableTp = '%USERPROFILE%\' + $portableTp.Substring($upPrefix.Length)
+                    }
+                }
+                $addedPortablePaths.Add($portableTp)
             } else {
                 & $Log "[WARN] Could not add $expandedPath to Chezmoi (exit code $LASTEXITCODE)."
             }
+        }
+    }
+    if ($addedPortablePaths.Count -gt 0 -and (Test-Path -LiteralPath $srcDir)) {
+        $trackedListPath = Join-Path $srcDir 'chezmoi-tracked.txt'
+        $mergedTracked = New-Object System.Collections.Generic.List[string]
+        $seenTracked = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+        if (Test-Path -LiteralPath $trackedListPath) {
+            foreach ($line in (Get-Content -LiteralPath $trackedListPath -Encoding UTF8)) {
+                $tLine = $line.Trim()
+                if (-not [string]::IsNullOrWhiteSpace($tLine) -and $seenTracked.Add($tLine)) {
+                    $mergedTracked.Add($tLine)
+                }
+            }
+        }
+        foreach ($pPath in $addedPortablePaths) {
+            if ($seenTracked.Add($pPath)) {
+                $mergedTracked.Add($pPath)
+            }
+        }
+        if ($mergedTracked.Count -gt 0) {
+            [System.IO.File]::WriteAllText($trackedListPath, (($mergedTracked -join "`r`n") + "`r`n"), $utf8NoBom)
+            & $Log '[CHEZMOI] Updated chezmoi-tracked.txt.'
         }
     }
 
@@ -1509,14 +1602,59 @@ function Invoke-InstallPipeline {
             if ($ChezmoiTrackedPaths.Count -gt 0) {
                 $chezmoiExe = Resolve-ExecutablePath -CommandName 'chezmoi'
                 if ($null -ne $chezmoiExe) {
+                    $addedPortablePaths = New-Object System.Collections.Generic.List[string]
                     foreach ($tp in $ChezmoiTrackedPaths) {
                         $expandedPath = Expand-PortablePath -Path $tp
                         if (-not [string]::IsNullOrWhiteSpace($expandedPath) -and (Test-Path -LiteralPath $expandedPath)) {
-                            & $chezmoiExe add $expandedPath 2>&1 | Out-Null
+                            & $chezmoiExe add --quiet $expandedPath 2>&1 | Out-Null
                             if ($LASTEXITCODE -eq 0) {
                                 & $emitLog "[CHEZMOI] Tracked $expandedPath"
+                                $portableTp = $expandedPath
+                                if (-not [string]::IsNullOrWhiteSpace($env:USERPROFILE)) {
+                                    $upPrefix = $env:USERPROFILE.TrimEnd('\') + '\'
+                                    if ($portableTp.Equals($env:USERPROFILE, [System.StringComparison]::OrdinalIgnoreCase)) {
+                                        $portableTp = '%USERPROFILE%'
+                                    } elseif ($portableTp.StartsWith($upPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+                                        $portableTp = '%USERPROFILE%\' + $portableTp.Substring($upPrefix.Length)
+                                    }
+                                }
+                                $addedPortablePaths.Add($portableTp)
                             } else {
                                 & $emitLog "[WARN] Could not add $expandedPath to Chezmoi (exit code $LASTEXITCODE)."
+                            }
+                        }
+                    }
+                    if ($addedPortablePaths.Count -gt 0) {
+                        $cmSrcDir = ''
+                        try {
+                            $cmSrcOut = & $chezmoiExe source-path 2>$null
+                            if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($cmSrcOut)) {
+                                $cmSrcDir = ([string]$cmSrcOut).Trim()
+                            }
+                        } catch {
+                            $cmSrcDir = ''
+                        }
+                        if (-not [string]::IsNullOrWhiteSpace($cmSrcDir) -and (Test-Path -LiteralPath $cmSrcDir)) {
+                            $trackedListPath = Join-Path $cmSrcDir 'chezmoi-tracked.txt'
+                            $mergedTracked = New-Object System.Collections.Generic.List[string]
+                            $seenTracked = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+                            if (Test-Path -LiteralPath $trackedListPath) {
+                                foreach ($line in (Get-Content -LiteralPath $trackedListPath -Encoding UTF8)) {
+                                    $tLine = $line.Trim()
+                                    if (-not [string]::IsNullOrWhiteSpace($tLine) -and $seenTracked.Add($tLine)) {
+                                        $mergedTracked.Add($tLine)
+                                    }
+                                }
+                            }
+                            foreach ($pPath in $addedPortablePaths) {
+                                if ($seenTracked.Add($pPath)) {
+                                    $mergedTracked.Add($pPath)
+                                }
+                            }
+                            if ($mergedTracked.Count -gt 0) {
+                                $utf8Tracked = New-Object System.Text.UTF8Encoding($false)
+                                [System.IO.File]::WriteAllText($trackedListPath, (($mergedTracked -join "`r`n") + "`r`n"), $utf8Tracked)
+                                & $emitLog '[CHEZMOI] Updated chezmoi-tracked.txt.'
                             }
                         }
                     }
